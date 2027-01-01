@@ -1,4 +1,4 @@
-# RTL-to-GDS Implementation of Low-Power Configurable Multi Clock Digital System
+#  Low-Power Configurable Multi-Clock Digital System
 
 A multi-clock digital system in Verilog. A master sends command frames over UART to read or write a register file or to run an ALU operation, and the system sends the result back over UART.
 
