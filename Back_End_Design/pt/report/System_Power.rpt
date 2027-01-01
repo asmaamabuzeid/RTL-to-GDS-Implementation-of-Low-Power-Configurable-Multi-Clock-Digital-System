@@ -1,0 +1,38 @@
+****************************************
+Report : Time Based Power
+Design : SYS_TOP
+Version: O-2018.06-SP1
+Date   : Fri Oct  9 03:15:46 2026
+****************************************
+
+
+
+  Attributes
+  ----------
+      i  -  Including register clock pin internal power
+      u  -  User defined power group
+
+                        Internal  Switching  Leakage    Total
+Power Group             Power     Power      Power      Power   (     %)  Attrs
+--------------------------------------------------------------------------------
+clock_network           1.960e-04 3.745e-07 5.925e-08 1.964e-04 (92.52%)  i
+register                3.174e-07 1.323e-07 4.771e-06 5.221e-06 ( 2.46%)  
+combinational           4.958e-07 1.989e-07 9.972e-06 1.067e-05 ( 5.02%)  
+sequential                 0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+memory                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+io_pad                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+black_box                  0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+
+  Net Switching Power  = 7.057e-07   ( 0.33%)
+  Cell Internal Power  = 1.968e-04   (92.69%)
+  Cell Leakage Power   = 1.480e-05   ( 6.97%)
+                         ---------
+Total Power            = 2.123e-04  (100.00%)
+
+X Transition Power     = 3.139e-11
+Glitching Power        =    0.0000
+
+Peak Power             =    0.2289
+Peak Time              = 2932220.000
+
+1

@@ -1,0 +1,156 @@
+Error: Library Compiler executable path is not set. (PT-063)
+
+                                 PrimeTime (R)
+
+               Version O-2018.06-SP1 for linux64 - Jul 19, 2018 
+
+                    Copyright (c) 1988 - 2018 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+set_app_var power_enable_analysis true
+Information: Checked out license 'PrimePower' (PT-019)
+true
+set_app_var power_analysis_mode time_based
+time_based
+set power_vcd_time_unit 1ns
+1ns
+set report_dir /home/ICer/ME/System/GLS/pt/report
+/home/ICer/ME/System/GLS/pt/report
+file mkdir $report_dir
+set Out_report System_Power
+System_Power
+#------------------------------------------------------------------------------
+# Libraries
+#------------------------------------------------------------------------------
+lappend search_path /home/ICer/ME/System/std_cells
+/home/ICer/ME/System/std_cells
+set TTLIB   scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db
+scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db
+set SSLIB   scmetro_tsmc_cl013g_rvt_tt_1p2v_25c.db
+scmetro_tsmc_cl013g_rvt_tt_1p2v_25c.db
+set FFLIB   scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c.db
+scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c.db
+set target_library [list $TTLIB $SSLIB $FFLIB]
+scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db scmetro_tsmc_cl013g_rvt_tt_1p2v_25c.db scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c.db
+set link_library   [list * $TTLIB $SSLIB $FFLIB]
+* scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db scmetro_tsmc_cl013g_rvt_tt_1p2v_25c.db scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c.db
+#------------------------------------------------------------------------------
+# Read Design Files
+#------------------------------------------------------------------------------
+# Read Verilog Netlist
+read_verilog /home/ICer/ME/System/Backend/Synthesis/netlists/SYS_TOP.v
+1
+current_design SYS_TOP
+Information: current_design won't return any data before link (DES-071)
+link_design
+Loading verilog file '/home/ICer/ME/System/Backend/Synthesis/netlists/SYS_TOP.v'
+Loading db file '/home/ICer/ME/System/std_cells/scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db'
+Loading db file '/home/ICer/ME/System/std_cells/scmetro_tsmc_cl013g_rvt_tt_1p2v_25c.db'
+Loading db file '/home/ICer/ME/System/std_cells/scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c.db'
+Linking design SYS_TOP...
+Information: Removing 38 unneeded designs..... (LNK-034)
+Information: 534 (86.41%) library cells are unused in library scmetro_tsmc_cl013g_rvt_ss_1p08v_125c..... (LNK-045)
+Information: 618 (100.00%) library cells are unused in library scmetro_tsmc_cl013g_rvt_tt_1p2v_25c..... (LNK-045)
+Information: 618 (100.00%) library cells are unused in library scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c..... (LNK-045)
+Information: total 1770 library cells are unused (LNK-046)
+Design 'SYS_TOP' was successfully linked.
+Information: There are 2035 leaf cells, ports, hiers and 2881 nets in the design (LNK-047)
+1
+# Read SDC File
+read_sdc /home/ICer/ME/System/Backend/Synthesis/sdc/SYS_TOP.sdc
+
+Reading SDC version 2.1...
+1
+1
+# Read SDF File
+read_sdf /home/ICer/ME/System/Backend/Synthesis/sdf/SYS_TOP.sdf
+
+****************************************
+Report : read_sdf /home/ICer/ME/System/Backend/Synthesis/sdf/SYS_TOP.sdf
+	-load_delay cell
+	-analysis_type on_chip_variation
+	-min_type sdf_min
+	-max_type sdf_max
+Design : SYS_TOP
+Version: O-2018.06-SP1
+Date   : Fri Oct  9 03:14:56 2026
+****************************************
+
+        0 error(s)
+        Number of annotated cell delay arcs :     13730
+        Number of annotated net delay arcs  :      5594
+        Number of annotated timing checks   :      2622
+        TEMPERATURE: -40.00 (min)  125.00 (max)
+        VOLTAGE    : 1.32 (min)  1.08 (max)
+        PROCESS    : scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c (min)  scmetro_tsmc_cl013g_rvt_ss_1p08v_125c (max)
+1
+#------------------------------------------------------------------------------
+# Read Switching Activity
+#------------------------------------------------------------------------------
+read_vcd -strip_path System_tb/SYS_TOP_tb /home/ICer/ME/System/GLS/sim/VCD/System_Top.vcd
+
+======================================================================
+Summary:
+Total number of nets = 2139
+Number of annotated nets = 2105 (98.41%)
+Total number of leaf cells = 1989
+Number of fully annotated leaf cells = 1973 (99.20%)
+======================================================================
+
+1
+update_power
+Warning: Zero transition time will be used at to pins of annotated arcs. Delays on not annotated delay arcs will be estimated using best available slew.  (PTE-066)
+Warning: Some timing arcs have been disabled for breaking timing loops or because of constant propagation. Use the 'report_disable_timing' command to get the list of these disabled timing arcs. (PTE-003)
+Warning: No clock-gating check is inferred for clock UART_CLK at pins Clk_Div_TOP_TX/U11/A and Clk_Div_TOP_TX/U11/B of cell Clk_Div_TOP_TX/U11. (PTE-060)
+Warning: No clock-gating check is inferred for clock UART_CLK at pins Clk_Div_TOP_TX/U11/S0 and Clk_Div_TOP_TX/U11/B of cell Clk_Div_TOP_TX/U11. (PTE-060)
+Warning: No clock-gating check is inferred for clock UART_CLK at pins Clk_Div_TOP_RX/U16/A and Clk_Div_TOP_RX/U16/B of cell Clk_Div_TOP_RX/U16. (PTE-060)
+Warning: No clock-gating check is inferred for clock UART_CLK at pins Clk_Div_TOP_RX/U16/S0 and Clk_Div_TOP_RX/U16/B of cell Clk_Div_TOP_RX/U16. (PTE-060)
+Information: Zero transition time used at to pin of annotated arcs. Delays on not annotated delay arcs will be estimated using best available slew.  (PTE-054)
+Information: Zero transition time used at to pin of annotated arcs. Delays on not annotated delay arcs will be estimated using best available slew.  (PTE-054)
+Information: Expanding clock 'UART_CLK' to base period of 8672.000 (old period was 271.000, added 62 edges). (PTE-016)
+Information: Expanding clock 'RX_CLK' to base period of 8672.000 (old period was 271.000, added 62 edges). (PTE-016)
+Information: Running time_based power analysis... (PWR-601)
+Information: The waveform options are:
+		File name:	primetime_px.fsdb
+		File format:	fsdb
+		Time interval:	0.001ns
+		Hierarchical level:	all
+
+Information: Power analysis is running, please wait ...
+
+ Last event time =  35637.7 ns  Last event time =    70600 ns  Last event time =   105014 ns  Last event time =   140290 ns  Last event time =   175474 ns  Last event time =   210162 ns  Last event time =   245550 ns  Last event time =   280351 ns  Last event time =   315038 ns  Last event time =   349998 ns  Last event time =   384415 ns  Last event time =   419420 ns  Last event time =   454874 ns  Last event time =   489440 ns  Last event time =   524780 ns  Last event time =   559770 ns  Last event time =   594439 ns  Last event time =   629399 ns  Last event time =   664087 ns  Last event time =   699045 ns  Last event time =   734070 ns  Last event time =   768692 ns  Last event time =   803652 ns  Last event time =   838860 ns  Last event time =   873028 ns  Last event time =   908256 ns  Last event time =   942960 ns  Last event time =   977630 ns  Last event time = 1.01286e+06 ns  Last event time = 1.04782e+06 ns  Last event time = 1.08251e+06 ns  Last event time = 1.11747e+06 ns  Last event time = 1.15162e+06 ns  Last event time = 1.18671e+06 ns  Last event time = 1.22169e+06 ns  Last event time = 1.25622e+06 ns  Last event time = 1.29147e+06 ns  Last event time = 1.32668e+06 ns  Last event time = 1.36137e+06 ns  Last event time = 1.3966e+06 ns  Last event time = 1.43154e+06 ns  Last event time = 1.46574e+06 ns  Last event time = 1.50093e+06 ns  Last event time = 1.53536e+06 ns  Last event time = 1.57048e+06 ns  Last event time = 1.60537e+06 ns  Last event time = 1.64984e+06 ns  Last event time = 1.70593e+06 ns  Last event time = 1.76272e+06 ns  Last event time = 1.80744e+06 ns  Last event time = 1.84267e+06 ns  Last event time = 1.87735e+06 ns  Last event time = 1.91204e+06 ns  Last event time = 1.94727e+06 ns  Last event time = 1.98268e+06 ns  Last event time = 2.03856e+06 ns  Last event time = 2.09497e+06 ns  Last event time = 2.14862e+06 ns  Last event time = 2.18385e+06 ns  Last event time = 2.21881e+06 ns  Last event time = 2.25331e+06 ns  Last event time = 2.28846e+06 ns  Last event time = 2.32369e+06 ns  Last event time = 2.37136e+06 ns  Last event time = 2.42793e+06 ns  Last event time = 2.48485e+06 ns  Last event time = 2.52531e+06 ns  Last event time = 2.56054e+06 ns  Last event time = 2.5955e+06 ns  Last event time = 2.63697e+06 ns  Last event time = 2.67193e+06 ns  Last event time = 2.70661e+06 ns  Last event time = 2.74832e+06 ns  Last event time = 2.78358e+06 ns  Last event time = 2.81827e+06 ns  Last event time = 2.84862e+06 ns  Last event time = 2.87463e+06 ns  Last event time = 2.90078e+06 ns  Last event time = 2.92667e+06 ns  Last event time = 2.97436e+06 ns  Last event time = 3.0311e+06 ns  Last event time = 3.08737e+06 ns  Last event time = 3.14404e+06 ns  Last event time = 3.19116e+06 ns  Last event time = 3.22639e+06 ns  Last event time = 3.26135e+06 ns  Last event time = 3.30266e+06 ns  Last event time = 3.33804e+06 ns  Last event time = 3.373e+06 ns  Last event time = 3.41364e+06 ns  Last event time = 3.44888e+06 ns  Last event time = 3.48384e+06 ns  Last event time = 3.51745e+06 ns  Last event time = 3.54346e+06 ns  Last event time = 3.56948e+06 ns  Last event time = 3.59549e+06 ns  Last event time = 3.63451e+06 ns  Last event time = 3.69089e+06 ns  Last event time = 3.74713e+06 ns  Last event time = 3.80396e+06 ns  Last event time = 3.85733e+06 ns  Last event time = 3.89251e+06 ns  Last event time = 3.92774e+06 ns  Last event time = 3.96866e+06 ns  Last event time = 4.00402e+06 ns  Last event time = 4.03938e+06 ns  Last event time = 4.07923e+06 ns  Last event time = 4.11446e+06 ns  Last event time = 4.14969e+06 ns  Last event time = 4.18325e+06 ns  Last event time = 4.2112e+06 ns  Last event time = 4.23722e+06 ns  Last event time = 4.26324e+06 ns  Last event time = 4.29196e+06 ns  Last event time = 4.34812e+06 ns  Last event time = 4.4047e+06 ns  Last event time = 4.46107e+06 ns  Last event time = 4.51771e+06 ns  Last event time = 4.55673e+06 ns  Last event time = 4.59196e+06 ns  Last event time = 4.62549e+06 ns  Last event time = 4.65144e+06 ns  Last event time = 4.67754e+06 ns  Last event time = 4.70344e+06 ns  Last event time = 4.74017e+06 ns  Last event time = 4.79657e+06 ns  Last event time = 4.8528e+06 ns  Last event time = 4.90977e+06 ns  Last event time = 4.96648e+06 ns  Last event time = 5.02366e+06 ns Information: analysis is done for time window (0ns - 5.06513e+06ns)
+
+1
+#------------------------------------------------------------------------------
+# Reports
+#------------------------------------------------------------------------------
+report_power                              > $report_dir/$Out_report.rpt
+echo "----------------------------------------"
+----------------------------------------
+echo "PrimeTime PX Analysis Finished"
+PrimeTime PX Analysis Finished
+echo "Reports saved in:"
+Reports saved in:
+echo "$report_dir"
+/home/ICer/ME/System/GLS/pt/report
+echo "----------------------------------------"
+----------------------------------------
+#start_gui
+exit
+Information: Defining new variable 'report_dir'. (CMD-041)
+Information: Defining new variable 'FFLIB'. (CMD-041)
+Information: Defining new variable 'Out_report'. (CMD-041)
+Information: Defining new variable 'SSLIB'. (CMD-041)
+Information: Defining new variable 'power_vcd_time_unit'. (CMD-041)
+Information: Defining new variable 'TTLIB'. (CMD-041)
+
+Timing updates: 1 (1 implicit, 0 explicit) (0 incremental, 1 full, 0 logical)
+Noise updates: 0 (0 implicit, 0 explicit) (0 incremental, 0 full)
+Maximum memory usage for this session: 1122.49 MB
+CPU usage for this session: 52 seconds 
+Elapsed time for this session: 52 seconds
+Diagnostics summary: 1 error, 6 warnings, 19 informationals
+
+Thank you for using pt_shell!
