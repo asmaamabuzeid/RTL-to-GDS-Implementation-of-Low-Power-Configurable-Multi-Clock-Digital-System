@@ -2,7 +2,6 @@
 
 A multi-clock digital system in Verilog. A master sends command frames over UART to read or write a register file or to run an ALU operation, and the system sends the result back over UART.
 
-> Status: the design compiles and receives commands, but register writes, ALU results and UART transmit don't work correctly yet. See [Known issues](#known-issues).
 
 ## Architecture
 
