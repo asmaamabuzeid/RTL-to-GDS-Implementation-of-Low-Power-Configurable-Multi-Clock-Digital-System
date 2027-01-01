@@ -1,0 +1,89 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : SYS_TOP
+Version: O-2018.06-SP1
+Date   : Tue Oct  6 23:41:29 2026
+****************************************
+
+Operating Conditions: scmetro_tsmc_cl013g_rvt_ss_1p08v_125c   Library: scmetro_tsmc_cl013g_rvt_ss_1p08v_125c
+Wire Load Model Mode: top
+
+  Startpoint: ALU_TOP/ALU_OUT_reg[0]
+              (rising edge-triggered flip-flop clocked by ALU_CLK)
+  Endpoint: ALU_TOP/ALU_OUT_reg[1]
+            (rising edge-triggered flip-flop clocked by ALU_CLK)
+  Path Group: ALU_CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock ALU_CLK (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  ALU_TOP/ALU_OUT_reg[0]/CK (SDFFRQX2M)                   0.00       0.00 r
+  ALU_TOP/ALU_OUT_reg[0]/Q (SDFFRQX2M)                    0.42       0.42 f
+  ALU_TOP/ALU_OUT_reg[1]/SI (SDFFRQX2M)                   0.00       0.42 f
+  data arrival time                                                  0.42
+
+  clock ALU_CLK (rise edge)                              20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  clock uncertainty                                      -0.20      19.80
+  ALU_TOP/ALU_OUT_reg[1]/CK (SDFFRQX2M)                   0.00      19.80 r
+  library setup time                                     -0.52      19.28
+  data required time                                                19.28
+  --------------------------------------------------------------------------
+  data required time                                                19.28
+  data arrival time                                                 -0.42
+  --------------------------------------------------------------------------
+  slack (MET)                                                       18.87
+
+
+  Startpoint: SE (input port clocked by scan_clk)
+  Endpoint: UART_TOP_inst/UART_RX/deserializer_top/P_DATA_deser_reg[0]
+            (rising edge-triggered flip-flop clocked by scan_clk)
+  Path Group: scan_clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock scan_clk (rise edge)                              0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  SE (in)                                                 0.48     200.48 r
+  U34/Y (INVXLM)                                          0.19     200.68 f
+  U36/Y (INVXLM)                                          0.50     201.18 r
+  U31/Y (INVXLM)                                          0.13     201.31 f
+  U32/Y (INVXLM)                                          0.10     201.40 r
+  U30/Y (DLY1X1M)                                         1.04     202.45 r
+  UART_TOP_inst/test_se (UART_TOP_Data_Width8_Prescale_width6_test_1)
+                                                          0.00     202.45 r
+  UART_TOP_inst/UART_RX/test_se (UART_RX_TOP_Data_Width8_Prescale_width6_test_1)
+                                                          0.00     202.45 r
+  UART_TOP_inst/UART_RX/deserializer_top/test_se (deserializer_Data_Width8_Prescale_width6_test_1)
+                                                          0.00     202.45 r
+  UART_TOP_inst/UART_RX/deserializer_top/U71/Y (INVXLM)
+                                                          0.10     202.54 f
+  UART_TOP_inst/UART_RX/deserializer_top/U72/Y (INVXLM)
+                                                          0.57     203.11 r
+  UART_TOP_inst/UART_RX/deserializer_top/P_DATA_deser_reg[0]/SE (SDFFRQX2M)
+                                                          0.00     203.11 r
+  data arrival time                                                203.11
+
+  clock scan_clk (rise edge)                           1000.00    1000.00
+  clock network delay (ideal)                             0.00    1000.00
+  clock uncertainty                                      -0.03     999.97
+  UART_TOP_inst/UART_RX/deserializer_top/P_DATA_deser_reg[0]/CK (SDFFRQX2M)
+                                                          0.00     999.97 r
+  library setup time                                     -0.60     999.37
+  data required time                                               999.37
+  --------------------------------------------------------------------------
+  data required time                                               999.37
+  data arrival time                                               -203.11
+  --------------------------------------------------------------------------
+  slack (MET)                                                      796.26
+
+
+1

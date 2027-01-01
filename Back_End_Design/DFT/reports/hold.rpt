@@ -1,0 +1,77 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 1
+Design : SYS_TOP
+Version: O-2018.06-SP1
+Date   : Tue Oct  6 23:41:29 2026
+****************************************
+
+Operating Conditions: scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c   Library: scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c
+Wire Load Model Mode: top
+
+  Startpoint: ALU_TOP/ALU_OUT_reg[0]
+              (rising edge-triggered flip-flop clocked by ALU_CLK)
+  Endpoint: ALU_TOP/ALU_OUT_reg[1]
+            (rising edge-triggered flip-flop clocked by ALU_CLK)
+  Path Group: ALU_CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock ALU_CLK (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  ALU_TOP/ALU_OUT_reg[0]/CK (SDFFRQX2M)                   0.00       0.00 r
+  ALU_TOP/ALU_OUT_reg[0]/Q (SDFFRQX2M)                    0.34       0.34 r
+  ALU_TOP/ALU_OUT_reg[1]/SI (SDFFRQX2M)                   0.00       0.34 r
+  data arrival time                                                  0.34
+
+  clock ALU_CLK (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  ALU_TOP/ALU_OUT_reg[1]/CK (SDFFRQX2M)                   0.00       0.10 r
+  library hold time                                      -0.18      -0.08
+  data required time                                                -0.08
+  --------------------------------------------------------------------------
+  data required time                                                -0.08
+  data arrival time                                                 -0.34
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.42
+
+
+  Startpoint: ASYNC_FIFO_TOP_inst/sync_r2w/sync_stages_reg[0][0]
+              (rising edge-triggered flip-flop clocked by scan_clk)
+  Endpoint: ASYNC_FIFO_TOP_inst/sync_r2w/sync_stages_reg[0][1]
+            (rising edge-triggered flip-flop clocked by scan_clk)
+  Path Group: scan_clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock scan_clk (rise edge)                              0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  ASYNC_FIFO_TOP_inst/sync_r2w/sync_stages_reg[0][0]/CK (SDFFRQX2M)
+                                                          0.00       0.00 r
+  ASYNC_FIFO_TOP_inst/sync_r2w/sync_stages_reg[0][0]/Q (SDFFRQX2M)
+                                                          0.35       0.35 r
+  ASYNC_FIFO_TOP_inst/sync_r2w/sync_stages_reg[0][1]/D (SDFFRQX2M)
+                                                          0.00       0.35 r
+  data arrival time                                                  0.35
+
+  clock scan_clk (rise edge)                              0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.01       0.01
+  ASYNC_FIFO_TOP_inst/sync_r2w/sync_stages_reg[0][1]/CK (SDFFRQX2M)
+                                                          0.00       0.01 r
+  library hold time                                      -0.16      -0.15
+  data required time                                                -0.15
+  --------------------------------------------------------------------------
+  data required time                                                -0.15
+  data arrival time                                                 -0.35
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.51
+
+
+1
