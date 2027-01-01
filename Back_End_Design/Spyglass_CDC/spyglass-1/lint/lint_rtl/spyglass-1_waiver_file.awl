@@ -1,0 +1,2 @@
+waive -rule {  {STARC05-1.4.3.4}  }  -comment {As this signal is used to calculate the divided clock Created by ICer on 28-Sep-2026 00:38:36}  -exact 
+waive -rule {  {STARC05-1.4.3.4}  }  -comment {As this signal is used to calculate the divided clock Created by ICer on 28-Sep-2026 00:38:36}  -exact 

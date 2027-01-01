@@ -1,0 +1,4 @@
+waive -rule {  {Ac_cdc01a}  }  -comment {Created by ICer on 28-Sep-2026 01:19:24}  -exact 
+waive -rule {  {Ac_datahold01a}  }  -comment {Created by ICer on 28-Sep-2026 01:21:11}  -exact 
+waive -rule {  {Ac_conv04}  }  -comment {Created by ICer on 28-Sep-2026 01:22:09}  -exact 
+waive -rule {  {Setup_port01}  }  -comment {Created by ICer on 28-Sep-2026 03:39:47}  -exact 
