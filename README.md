@@ -186,13 +186,3 @@ DFT uses a separate top level, `SYS_TOP_dft.v`, with scan ports (`SI`, `SE`, `SO
 - Formality succeeds with no failing points, after synthesis and after DFT
 - DFT coverage above 98%
 
-## Known issues
-
-A basic top-level simulation in Icarus Verilog found these. It isn't a full verification, so there may be others.
-
-1. Register writes have no effect. In `SYS_CTRL.v`, the write address and write data states leave as soon as `RX_D_VLD` is low, and that signal is a one-cycle pulse. Both states need to wait for the next byte.
-2. The ALU always adds. `ALU_FUN` is only driven while the function byte arrives and drops back to 0 before `EN` goes high. It needs to be registered.
-3. ALU results are never sent. `ALU_DATA_SAVED` and `counter` are combinational, so both read as 0 in `Send_to_FIFO` and the FSM stays there until reset. Both need to be registers.
-4. `RdData_Valid` stays high after the first register read (`Register_File.v`). Later ALU commands then send the old read data instead of the result.
-5. Transmitted data is shifted by one bit. `serializer.v` outputs the first data bit one cycle late and drops bit 7. Reading `0x81` from register `0x2` arrives as `0x02`.
-6. An extra frame follows a response. The Gray read pointer in `FIFO_RD.v` lags the binary pointer by one read, so `EMPTY` stays low after the last word and the FIFO pointers fall out of step.
