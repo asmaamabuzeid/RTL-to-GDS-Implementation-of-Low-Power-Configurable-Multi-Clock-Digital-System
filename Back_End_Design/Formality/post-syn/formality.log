@@ -1,0 +1,18 @@
+Info:  Net Imp:/WORK/ALU_op_width8_DW_div_uns_0/remainder[7] is undriven.
+Info:  Net Imp:/WORK/ALU_op_width8_DW_div_uns_0/remainder[6] is undriven.
+Info:  Net Imp:/WORK/ALU_op_width8_DW_div_uns_0/remainder[5] is undriven.
+Info:  Net Imp:/WORK/ALU_op_width8_DW_div_uns_0/remainder[4] is undriven.
+Info:  Net Imp:/WORK/ALU_op_width8_DW_div_uns_0/remainder[3] is undriven.
+Info:  Net Imp:/WORK/ALU_op_width8_DW_div_uns_0/remainder[2] is undriven.
+Info:  Net Imp:/WORK/ALU_op_width8_DW_div_uns_0/remainder[1] is undriven.
+Info:  Net Imp:/WORK/ALU_op_width8_DW_div_uns_0/remainder[0] is undriven.
+Info:  Net Imp:/WORK/ALU_op_width8_DW_div_uns_0/divide_by_0 is undriven.
+Info:  Net Imp:/WORK/ALU_op_width8_DW01_sub_0/CO is undriven.
+Info:  Net Imp:/WORK/ALU_op_width8_DW01_add_0/CO is undriven.
+Info:  Net Imp:/WORK/ALU_op_width8_DW01_add_1/CO is undriven.
+Info:  guide_uniquify 97 (Line: 804)  Cannot find object "Clk_Div_TOP_RX/U15" in design 'SYS_TOP'.
+Info:  SVF Operation 97 (Line: 804) - uniquify.  Status: rejected
+Info:  guide_uniquify 97 (Line: 804)  Cannot find object "Clk_Div_TOP_TX/U15" in design 'SYS_TOP'.
+Info:  guide_uniquify 105 (Line: 844)  Cannot find object "ALU_TOP/dp_cluster_0/mult_33" in design 'SYS_TOP'.
+Info:  Pre-verification of Ref:/WORK/ALU_op_width8/div_37 SUCCEEDED.
+Info:  Pre-verification of Ref:/WORK/ALU_op_width8/mult_33 SUCCEEDED.
